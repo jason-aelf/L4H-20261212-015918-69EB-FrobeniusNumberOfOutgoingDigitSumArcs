@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-015918-69EB-FrobeniusNumberOfOutgoingDigitSumArcs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $N$, let $s_b(N)$ be the sum of all its base-$b$ digits. Define\n$$\n\\operatorname{Out}(s_b,n)\n=\\{u\\in\\mathbb{Z}_{>0}\\mid \\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N,\\ s_b(N)=u\\}.\n$$\nTheorems One and Three of the source show that this set omits a finite, nonempty set of positive integers.\n\nDetermine its Frobenius number $F(b,n)$, the largest omitted positive integer, for every pair satisfying the assumptions. Give an explicit formula or a terminating algorithm and prove that its output $F(b,n)$ is positive, is omitted, and is at least as large as every omitted positive integer.",
+          "title": "The Frobenius number of outgoing digit-sum arcs",
+          "value": "Determining the largest gap specifies exactly where every larger positive digit sum is attained by a multiple of the given integer."
+        },
+        "zh": {
+          "statement": "对正整数 $N$，令 $s_b(N)$ 为其 $b$ 进制展开的所有数位之和。定义\n$$\n\\operatorname{Out}(s_b,n)\n=\\{u\\in\\mathbb{Z}_{>0}\\mid \\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N,\\ s_b(N)=u\\}.\n$$\n原文定理 1 和定理 3 说明，这个集合遗漏的正整数有限且至少有一个。\n\n对满足假设的每一组参数，确定该集合的弗罗贝尼乌斯数 $F(b,n)$，即它遗漏的最大正整数。请给出明确公式或保证停机的算法，并证明所得的 $F(b,n)$ 是遗漏的正整数，而且每个遗漏的正整数都不超过它。",
+          "title": "数位和出弧集合的弗罗贝尼乌斯数",
+          "value": "确定最大的缺失值，可以精确知道从哪个正整数起，此后的每个数位和都能由给定整数的正倍数实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Phakhinkon Napp Phunphayap",
+          "Passawan Noppakaew",
+          "Prapanpong Pongsriiam"
+        ],
+        "locator": "First arXiv version, Section Three, Question Four, printed page ten.",
+        "path": "README.md",
+        "prior_credit": "The authors posed the exact-value question. Their Theorems One and Three establish that the set of omitted positive integers is finite and nonempty under the stated assumptions.",
+        "revision": "2037a54cc53a2937e6446c38f842a568dc415dd1",
+        "sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775"
+      },
+      "state": "preparing",
+      "target_digest": "35cd3a5b458864c6fef847a157f812525826c04946a6a53293ed15fd55cd834b"
+    }
+  }
 }
