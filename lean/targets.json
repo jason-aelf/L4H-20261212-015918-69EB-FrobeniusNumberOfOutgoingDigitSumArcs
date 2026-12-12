@@ -24,6 +24,30 @@
           "value": "确定最大的缺失值，可以精确知道从哪个正整数起，此后的每个数位和都能由给定整数的正倍数实现。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two is allowed. The starting integer one fails the prime-divisor condition. Zero is excluded from the witness and endpoint ranges and from the output.",
+        "correspondence": {
+          "conclusion": "A single computable function of the parameter pair returns a positive integer outside the outgoing set. Every positive integer outside that set is at most the returned value.",
+          "correspondence": "Positive integers in the source become positive naturals. The local outgoing predicate follows the published arc direction, and positivity, omission and the universal bound specify exact maximality in the complement.",
+          "definitions": "The outgoing set on page two uses positive vertices and witnesses. The starting integer divides the witness. Read in light of both worked examples on page three, the digit sum includes the units digit.",
+          "hypotheses": "The base is at least two, the starting integer is positive, the greatest common divisor of the base minus one and the starting integer is one, and some prime divisor of the starting integer does not divide the base.",
+          "reviewer": "site-review-qWnoCgw7ElT0caRV616yhBBpTeyaDReRLXCLHIz8VRs",
+          "scope": "The formalization expresses determination as existence of one computable solution with proved correctness. The manuscript calls for supplying the formula or algorithm. Correctness is required on every admissible pair.",
+          "source_statement": "Question Four on printed page ten of the first arXiv version asks for the greatest positive integer omitted by the outgoing digit-sum set under the specified coprimality and prime-divisor conditions."
+        },
+        "dependencies": "Pages two and three supply the arc and digit-sum definitions. Theorems One and Three establish the finite proper setting. Mathlib supplies the digit list, natural divisibility, greatest common divisor, primality and computability.",
+        "domains": "Parameters, witnesses, endpoints and output values are represented by natural numbers with the stated bounds. The function accepts a pair of natural numbers.",
+        "evidence": {
+          "audit_sha256": "d038eabb75061fec6460cb61f20ffebab88d366528fd92570ca80fc2fff43c01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ed0580abf2dc4c35e6d32b3a16d1fca319988e93ddabe022b4183d79433361b"
+        },
+        "nonvacuity": "Base two and starting integer three meet both arithmetic assumptions. Theorem One supplies a finite complement, and the proof of Theorem Three shows that digit sum one is missing throughout the admissible range.",
+        "preparer": "site-publication-2037a54cc53a2937e6446c38f842a568dc415dd1",
+        "reviewer": "site-review-qWnoCgw7ElT0caRV616yhBBpTeyaDReRLXCLHIz8VRs",
+        "source_sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775",
+        "target_digest": "35cd3a5b458864c6fef847a157f812525826c04946a6a53293ed15fd55cd834b"
+      },
       "source": {
         "authors": [
           "Phakhinkon Napp Phunphayap",
@@ -36,7 +60,7 @@
         "revision": "2037a54cc53a2937e6446c38f842a568dc415dd1",
         "sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35cd3a5b458864c6fef847a157f812525826c04946a6a53293ed15fd55cd834b"
     }
   }
