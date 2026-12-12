@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single digit contributes its own value, and a zero digit contributes zero at any position.",
+      "clause": "digit-sum",
+      "conclusion": "Equality of the digit sum with the endpoint implements the value of the defining arithmetic function.",
+      "definitions": "The complete digit list includes the units digit, in accord with the two worked examples on page three.",
+      "dependencies": "Page three gives the base expansion from index zero. Its examples clarify the typeset sum starting at one, and Mathlib supplies the full digit list.",
+      "hypotheses": "The base is at least two and the witness is positive under the outgoing membership definition.",
+      "nonvacuity": "The paper gives the decimal digit sum of one hundred twenty-three as six, using the units digit three.",
+      "quantifiers": "The digit sum can apply to every positive witness after the base is fixed.",
+      "scope_and_credit": "The digit function is the arithmetic function chosen by the original paper for Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails the endpoint guard and is excluded as a witness even though it satisfies divisibility.",
+      "clause": "outgoing-set",
+      "conclusion": "Membership records an arc from the starting integer toward the endpoint given by the digit sum.",
+      "definitions": "The starting integer divides the witness, and its digit sum in the specified base equals the endpoint.",
+      "dependencies": "Section One on page two defines the arc and outgoing set. Section Two supplies the digit function.",
+      "hypotheses": "Both the endpoint and the witness are expressly positive within the predicate.",
+      "nonvacuity": "The starting integer itself is a positive multiple and has a positive digit sum in every allowed base.",
+      "quantifiers": "For each endpoint membership depends on the existence of a positive multiple which may vary with the endpoint.",
+      "scope_and_credit": "The predicate specializes the authors’ original directed arc to their base digit-sum function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base two is included. The starting integer one meets the positivity guard and fails the later prime guard.",
+      "clause": "parameter-domains",
+      "conclusion": "After these domain guards and the arithmetic assumptions, the function must return the Frobenius number of the pair.",
+      "definitions": "The parameters are the base for place-value notation and the starting vertex whose multiples serve as witnesses.",
+      "dependencies": "Pages two and three establish the parameter domains, which are repeated in Theorems One and Three.",
+      "hypotheses": "Integer bases at least two and positive integer starting vertices are represented exactly by guarded naturals.",
+      "nonvacuity": "Base two and starting integer three meet the domain bounds and the two remaining arithmetic guards.",
+      "quantifiers": "The correctness assertion ranges over every pair of parameter values that meets the guards.",
+      "scope_and_credit": "Question Four inherits the base and vertex domains from the earlier sections of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For base two the first operand is one and the coprimality condition holds for every positive starting integer.",
+      "clause": "coprimality",
+      "conclusion": "Theorem One gives cofiniteness under this condition, so the output is examined in the finite positive complement.",
+      "definitions": "The greatest common divisor compares the base minus one with the starting integer.",
+      "dependencies": "Theorem One, part two, supplies the cofiniteness used in Question Four.",
+      "hypotheses": "The greatest common divisor is required to equal one. The base guard makes the natural subtraction faithful to the source.",
+      "nonvacuity": "The pair consisting of base two and starting integer three passes coprimality and the prime guard together.",
+      "quantifiers": "The coprimality check applies to each pair covered by the output guarantee.",
+      "scope_and_credit": "The coprimality restriction comes directly from Question Four and Theorem One of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting integer one fails the prime guard, as does any starting integer all of whose prime factors divide the base.",
+      "clause": "prime-obstruction",
+      "conclusion": "The proof of Theorem Three excludes digit sum one under this obstruction, giving a positive missing value.",
+      "definitions": "The prime divides the starting integer and is excluded from the set of prime divisors of the base.",
+      "dependencies": "Theorem Three uses the fact that a positive witness with digit sum one is a power of the base.",
+      "hypotheses": "This obstruction is required together with coprimality before the output correctness obligation.",
+      "nonvacuity": "The prime three divides the starting integer three and does not divide base two.",
+      "quantifiers": "For each pair a single existentially quantified prime must satisfy both divisibility conditions.",
+      "scope_and_credit": "The prime condition is given in Question Four and its effect on properness was proved by the paper’s authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero plays no role in nonemptiness or finiteness. Every positive endpoint strictly above the maximum is attained.",
+      "clause": "finite-proper-complement",
+      "conclusion": "The positive missing candidate ensures nonemptiness and the universal upper bound ensures finiteness.",
+      "definitions": "The complement lies in the positive integers. The upper bound places all its elements in a finite positive interval.",
+      "dependencies": "Theorem One gives the finite complement and Theorem Three gives properness, justifying the terminology of Question Four.",
+      "hypotheses": "Coprimality gives cofiniteness and the prime obstruction gives properness under the source theorems.",
+      "nonvacuity": "Digit sum one is absent by the proof of Theorem Three for every pair satisfying the prime obstruction.",
+      "quantifiers": "For each admissible pair every missing positive endpoint is bounded by the same candidate for that pair.",
+      "scope_and_credit": "These are background theorems of the original authors supporting the exact-value question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Totality includes inadmissible pairs for the function type. No required output value is imposed there.",
+      "clause": "uniform-computation",
+      "conclusion": "The computation returns a value whose positivity, membership status and maximality must be proved for each admissible input.",
+      "definitions": "Computable specifies a total algorithm for a function from pairs of naturals to naturals.",
+      "dependencies": "The original asks whether the value can be determined. The README calls for a formula or terminating algorithm and Lean uses Mathlib computability.",
+      "hypotheses": "The correctness guarantee applies under all four guards, allowing arbitrary outputs elsewhere.",
+      "nonvacuity": "The parameter guards are jointly satisfiable, so the correctness obligation applies to concrete inputs.",
+      "quantifiers": "One existentially quantified function is fixed before the universally quantified parameter pair.",
+      "scope_and_credit": "The source authors posed the determination question. The uniform computability predicate is its formal encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is toward the candidate as an upper bound. Equality is allowed at the candidate itself.",
+      "clause": "exact-maximum",
+      "conclusion": "The candidate is positive, is missing, and is greater than or equal to every positive missing value.",
+      "definitions": "The Frobenius number is the greatest element of the positive complement of the outgoing set.",
+      "dependencies": "Question Four defines the Frobenius number for proper cofinite subsets on page ten and asks for the value under the stated assumptions.",
+      "hypotheses": "The exact-value guarantee applies under the domain bounds, coprimality and existence of the specified prime divisor.",
+      "nonvacuity": "The candidate is required to be an actual positive gap, ruling out bounds strictly above every missing value.",
+      "quantifiers": "For each admissible pair every positive missing endpoint is quantified in the maximality clause.",
+      "scope_and_credit": "The exact maximum is the independent subject of Question Four. Question Three concerns infinitude and density for the same outgoing set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ed0580abf2dc4c35e6d32b3a16d1fca319988e93ddabe022b4183d79433361b",
+  "repository": "lean4human/L4H-20261212-015918-69EB-FrobeniusNumberOfOutgoingDigitSumArcs",
+  "reviewer_operation": "site-review-qWnoCgw7ElT0caRV616yhBBpTeyaDReRLXCLHIz8VRs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement preserves the base and starting-vertex domains from pages two and three, the outgoing arc direction, positive witnesses, divisibility and the full digit sum. On page ten Question Four supplies coprimality and the prime obstruction and defines the Frobenius number as the largest missing positive integer. Theorems One and Three give cofiniteness and properness for those pairs. The frozen obligations require a uniform computable answer with positivity, omission and maximality of its output.",
+  "source_digest": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775",
+  "target_id": "proposition"
+}

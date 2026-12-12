@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $N$, let $s_b(N)$ be the sum of all its base-$b$ digits.",
+      "id": "digit-sum",
+      "lean_fragment": "(Nat.digits b N).sum = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\n\\operatorname{Out}(s_b,n)\n=\\{u\\in\\mathbb{Z}_{>0}\\mid \\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N,\\ s_b(N)=u\\}.\n$$",
+      "id": "outgoing-set",
+      "lean_fragment": "let out : ℕ → Prop := fun u =>\n            0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b$ and $n$ be integers with $b\\ge 2$ and $n\\ge 1$.",
+      "id": "parameter-domains",
+      "lean_fragment": "∀ b n : ℕ, 2 ≤ b → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\gcd(b-1,n)=1$ and that there is a prime $p$ with $p\\mid n$ and $p\\nmid b$.",
+      "id": "coprimality",
+      "lean_fragment": "Nat.gcd (b - 1) n = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a prime $p$ with $p\\mid n$ and $p\\nmid b$.",
+      "id": "prime-obstruction",
+      "lean_fragment": "(∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorems One and Three of the source show that this set omits a finite, nonempty set of positive integers.",
+      "id": "finite-proper-complement",
+      "lean_fragment": "0 < F ∧ ¬ out F ∧ (∀ u : ℕ, 0 < u → ¬ out u → u ≤ F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an explicit formula or a terminating algorithm",
+      "id": "uniform-computation",
+      "lean_fragment": "∃ frobenius : ℕ × ℕ → ℕ,\n    Computable frobenius ∧\n      ∀ b n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that its output $F(b,n)$ is positive, is omitted, and is at least as large as every omitted positive integer.",
+      "id": "exact-maximum",
+      "lean_fragment": "let F := frobenius (b, n)\n          0 < F ∧ ¬ out F ∧ (∀ u : ℕ, 0 < u → ¬ out u → u ≤ F)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2037a54cc53a2937e6446c38f842a568dc415dd1",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for a uniform formula or terminating algorithm returning the greatest omitted positive digit sum for every admissible base and starting integer. The Lean proposition specifies computability, omission and maximality.",
+      "credit": "Phakhinkon Napp Phunphayap, Passawan Noppakaew, and Prapanpong Pongsriiam posed Question Four in the first arXiv version. Their first and third theorems establish that the set of missing positive digit sums is finite and nonempty under the stated conditions.",
+      "motivation": "The largest omitted digit sum identifies the exact point beyond which every positive digit sum occurs among positive multiples of the starting integer.",
+      "statement": "For a positive integer $N$, let $s_b(N)$ be the sum of all its base-$b$ digits. Define\n$$\n\\operatorname{Out}(s_b,n)\n=\\{u\\in\\mathbb{Z}_{>0}\\mid \\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N,\\ s_b(N)=u\\}.\n$$\nTheorems One and Three of the source show that this set omits a finite, nonempty set of positive integers.\n\nDetermine its Frobenius number $F(b,n)$, the largest omitted positive integer, for every pair satisfying the assumptions. Give an explicit formula or a terminating algorithm and prove that its output $F(b,n)$ is positive, is omitted, and is at least as large as every omitted positive integer.",
+      "title": "The Frobenius number of outgoing digit-sum arcs"
+    },
+    "zh": {
+      "contribution": "这道题要求给出对所有允许的底数和起点统一适用的公式或保证停机的算法。Lean 命题要求输出可计算，并且所得数值是最大的缺失正整数。",
+      "credit": "Phakhinkon Napp Phunphayap、Passawan Noppakaew 和 Prapanpong Pongsriiam 在 arXiv 第一版中提出第 4 问。他们的定理 1 和定理 3 保证在题设范围内缺失的正整数有限且非空。",
+      "motivation": "确定最大的缺失数位和，就能精确知道从哪个正整数开始，每个数位和都可以由给定起点的正倍数实现。",
+      "statement": "对正整数 $N$，令 $s_b(N)$ 为其 $b$ 进制展开的所有数位之和。定义\n$$\n\\operatorname{Out}(s_b,n)\n=\\{u\\in\\mathbb{Z}_{>0}\\mid \\exists N\\in\\mathbb{Z}_{>0},\\ n\\mid N,\\ s_b(N)=u\\}.\n$$\n原文定理 1 和定理 3 说明，这个集合遗漏的正整数有限且至少有一个。\n\n对满足假设的每一组参数，确定该集合的弗罗贝尼乌斯数 $F(b,n)$，即它遗漏的最大正整数。请给出明确公式或保证停机的算法，并证明所得的 $F(b,n)$ 是遗漏的正整数，而且每个遗漏的正整数都不超过它。",
+      "title": "数位和出弧集合的弗罗贝尼乌斯数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-015918-69EB-FrobeniusNumberOfOutgoingDigitSumArcs",
+  "review_scope": {
+    "boundary_cases": "Base two is allowed. The starting integer one fails the prime-divisor condition. Zero is excluded from the witness and endpoint ranges and from the output.",
+    "correspondence": {
+      "conclusion": "A single computable function of the parameter pair returns a positive integer outside the outgoing set. Every positive integer outside that set is at most the returned value.",
+      "correspondence": "Positive integers in the source become positive naturals. The local outgoing predicate follows the published arc direction, and positivity, omission and the universal bound specify exact maximality in the complement.",
+      "definitions": "The outgoing set on page two uses positive vertices and witnesses. The starting integer divides the witness. Read in light of both worked examples on page three, the digit sum includes the units digit.",
+      "hypotheses": "The base is at least two, the starting integer is positive, the greatest common divisor of the base minus one and the starting integer is one, and some prime divisor of the starting integer does not divide the base.",
+      "reviewer": "site-review-qWnoCgw7ElT0caRV616yhBBpTeyaDReRLXCLHIz8VRs",
+      "scope": "The formalization expresses determination as existence of one computable solution with proved correctness. The manuscript calls for supplying the formula or algorithm. Correctness is required on every admissible pair.",
+      "source_statement": "Question Four on printed page ten of the first arXiv version asks for the greatest positive integer omitted by the outgoing digit-sum set under the specified coprimality and prime-divisor conditions."
+    },
+    "dependencies": "Pages two and three supply the arc and digit-sum definitions. Theorems One and Three establish the finite proper setting. Mathlib supplies the digit list, natural divisibility, greatest common divisor, primality and computability.",
+    "domains": "Parameters, witnesses, endpoints and output values are represented by natural numbers with the stated bounds. The function accepts a pair of natural numbers.",
+    "nonvacuity": "Base two and starting integer three meet both arithmetic assumptions. Theorem One supplies a finite complement, and the proof of Theorem Three shows that digit sum one is missing throughout the admissible range.",
+    "preparer": "site-publication-2037a54cc53a2937e6446c38f842a568dc415dd1",
+    "reviewer": "site-review-qWnoCgw7ElT0caRV616yhBBpTeyaDReRLXCLHIz8VRs",
+    "source_sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775",
+    "target_digest": "35cd3a5b458864c6fef847a157f812525826c04946a6a53293ed15fd55cd834b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Phakhinkon Napp Phunphayap",
+      "Passawan Noppakaew",
+      "Prapanpong Pongsriiam"
+    ],
+    "locator": "First arXiv version, Section Three, Question Four, printed page ten.",
+    "path": "README.md",
+    "prior_credit": "The authors posed the exact-value question. Their Theorems One and Three establish that the set of omitted positive integers is finite and nonempty under the stated assumptions.",
+    "revision": "2037a54cc53a2937e6446c38f842a568dc415dd1",
+    "sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775"
+  },
+  "source_digest": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775",
+  "sources": {
+    "README.md": {
+      "sha256": "95a2e23c474928279d96ca1862eff269abdb22b87e4dd189ae4dcfa202cd5775"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ frobenius : ℕ × ℕ → ℕ,\n    Computable frobenius ∧\n      ∀ b n : ℕ, 2 ≤ b → 1 ≤ n → Nat.gcd (b - 1) n = 1 →\n        (∃ p : ℕ, Nat.Prime p ∧ p ∣ n ∧ ¬ (p ∣ b)) →\n          let out : ℕ → Prop := fun u =>\n            0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u\n          let F := frobenius (b, n)\n          0 < F ∧ ¬ out F ∧ (∀ u : ℕ, 0 < u → ¬ out u → u ≤ F)\n",
+    "state": "preparing",
+    "target_digest": "35cd3a5b458864c6fef847a157f812525826c04946a6a53293ed15fd55cd834b"
+  },
+  "target_id": "proposition"
+}
